@@ -36,4 +36,10 @@ jobs:
           ref: 970872fd1eeadc8d712a639ec62d76ce4dfc2edc
           path: deps/cli
           persist-credentials: false
-      - run: node --test test/integration.test.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: meventwork/mevent-indexer
+          ref: 62ea3628955bcd4d41fa29baf0dff16df94e5dc7
+          path: deps/indexer
+          persist-credentials: false
+      - run: node --test test/*.test.mjs

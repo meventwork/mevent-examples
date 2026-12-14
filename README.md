@@ -1,2 +1,26 @@
 # Mevent Examples
-This repository pins the first local cross-repository integration test. The GitHub Actions job checks out the exact API, SDK, CLI and MCP commits listed in the workflow. It starts a local HTTP service, compares a synthetic event set through the SDK, calls the CLI, and exercises the MCP server via stdio JSON-RPC. No live chain or external RPC is required. See Actions for actual results. To reproduce locally, clone those repositories to deps/api, deps/sdk, deps/cli and deps/mcp and check out the workflow's refs, then run node --test test/integration.test.mjs (Node 22+).
+
+Executable integration examples for Mevent development. Each dependency in the [CI workflow](.github/workflows/integration.yml) is pinned to a specific commit.
+
+## Examples
+
+| Example | What it demonstrates |
+| --- | --- |
+| Local API / SDK / CLI / MCP | Starts an HTTP service, reconciles a fixture, exercises CLI and stdio JSON-RPC |
+| RPC discrepancy audit | Compares logs from two EVM RPC endpoints over the same bounded block range using the Indexer, SDK and API |
+
+## Reproduce
+
+Requires Node.js 22+. Clone this repository, then clone the four client/service repositories and Indexer into `deps/api`, `deps/sdk`, `deps/cli`, `deps/mcp`, and `deps/indexer`. Check out the exact refs in the workflow. Run:
+
+```sh
+node --test test/*.test.mjs
+```
+
+Tests use mocked RPC responses and a loopback HTTP server, so no API credentials are required. See [Actions](https://github.com/meventwork/mevent-examples/actions) for actual test results.
+
+## RPC audit
+
+With the local API running, import `auditRange` from `src/rpc-audit.mjs` and supply two distinct, trusted-by-the-operator RPC URLs, an expected chain ID, and an inclusive range of at most 1,000 blocks. The optional address filter applies to both endpoints. All values must be supplied by the operator; no chain endpoint is hardcoded.
+
+The audit flags omissions, duplicates, conflicting payloads and unexpected events. Both RPCs could be wrong in the same way; equality is **not** authentication, completeness or finality. The Rust engine and receipt verifier are not wired into this example. Keep credentials outside Git and use this locally.
