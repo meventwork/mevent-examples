@@ -1,0 +1,39 @@
+name: Local cross-repository integration
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: meventwork/mevent-api
+          ref: 643969b6c97119df09127c42c334a0186417cd36
+          path: deps/api
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: meventwork/mevent-sdk
+          ref: 6fe17974e83948a9a2b397d894466650952e3db8
+          path: deps/sdk
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: meventwork/mevent-mcp
+          ref: 4de3f71b15b9036e3b3ec24929b51ae022f33b38
+          path: deps/mcp
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: meventwork/mevent-cli
+          ref: 970872fd1eeadc8d712a639ec62d76ce4dfc2edc
+          path: deps/cli
+          persist-credentials: false
+      - run: node --test test/integration.test.mjs

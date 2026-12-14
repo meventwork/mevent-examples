@@ -1,1 +1,2 @@
-# mevent-examples
+# Mevent Examples
+This repository pins the first local cross-repository integration test. The GitHub Actions job checks out the exact API, SDK, CLI and MCP commits listed in the workflow. It starts a local HTTP service, compares a synthetic event set through the SDK, calls the CLI, and exercises the MCP server via stdio JSON-RPC. No live chain or external RPC is required. See Actions for actual results. To reproduce locally, clone those repositories to deps/api, deps/sdk, deps/cli and deps/mcp and check out the workflow's refs, then run node --test test/integration.test.mjs (Node 22+).
